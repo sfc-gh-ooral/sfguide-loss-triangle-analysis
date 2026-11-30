@@ -137,16 +137,24 @@ Measured in our test on XSMALL, November 2026. Yours will differ.
 - "Tune the anomaly rule in `V_ANOMALIES` for my volumes: compare 1.5σ, 2σ, and an ex-high-low rule on my triangles and
   explain the trade-offs in false flags."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Chain-ladder in SQL:** six views compute link ratios, CDFs, ultimates, IBNR, the reserve bridge, and the anomaly rule.
+- **AI:** a Cortex Agent over `LOSS_TRIANGLE_SV` answers questions; `AI_COMPLETE` drafts segment insights with structured output.
+- **Data layer:** `lib/mode.ts` picks Sample (bundled `lib/data.ts`) or Live (`app/api/` through `lib/snowflake.ts`); live calls never fall back.
+- **Access:** one read-only role, `LOSS_TRIANGLE_ROLE`, with bind variables for every user-supplied value.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Project layout
 
 ```text
+BUILD-GUIDE.md        Architecture, KPI definitions, build with CoCo, map your data
 app/                  Next.js App Router pages and /api routes (server-side Snowflake calls)
 components/           Sidebar, ModeChip (Sample/Live), Reasoning (staged steps), AiBadges, ChatPanel, TriangleTable
-lib/data.ts           Bundled synthetic triangles (identical to sql/setup.sql)
-lib/responses.ts      Scripted Sample-mode chat answers
-lib/anomalies.ts      Same 1.5σ rule as V_ANOMALIES, for Sample mode
-lib/mode.ts           Sample/Live choice and live fetch (no fallback)
-lib/snowflake.ts      Connection, bind variables, role, agent name validation
+lib/                  Sample data and scripted answers, Sample/Live switch, Snowflake connection
 sql/                  setup.sql, cortex-agent.sql, cleanup.sql
 scripts/              build-hosted-example.mjs, capture-screenshots.mjs, verify-live.mjs
 docs/                 GitHub Pages guide, screenshots, catalog cards, and the /try/ static example
