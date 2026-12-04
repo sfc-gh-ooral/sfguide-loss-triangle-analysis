@@ -1,6 +1,6 @@
 'use client';
 
-import { cn, formatM, formatFactor, getHeatLevel, computeLinkRatios, computeCDFs, getLatestDiagonal } from '@/lib/utils';
+import { cn, formatM, getHeatLevel, computeLinkRatios, computeCDFs, getLatestDiagonal } from '@/lib/utils';
 import type { LossTriangle } from '@/lib/types';
 
 interface TriangleTableProps {
@@ -69,7 +69,7 @@ export default function TriangleTable({ triangle, highlightCells = [], compact =
                 CDF
               </th>
               <th className={cn(cellPad, 'text-right font-semibold')}
-                style={{ background: 'var(--color-surface-3)', color: '#A020C8', borderBottom: '1px solid var(--color-border)', minWidth: 80 }}>
+                style={{ background: 'var(--color-surface-3)', color: 'var(--color-accent-light)', borderBottom: '1px solid var(--color-border)', minWidth: 80 }}>
                 Ultimate
               </th>
               <th className={cn(cellPad, 'text-right font-semibold')}
@@ -113,7 +113,7 @@ export default function TriangleTable({ triangle, highlightCells = [], compact =
                     {ult ? ult.ultimate > 0 ? (ult.ultimate / ult.reported).toFixed(3) : '—' : '—'}
                   </td>
                   <td className={cn(cellPad, 'text-right tabular-nums font-semibold')}
-                    style={{ color: '#C44FE8', borderBottom: '1px solid var(--color-border-subtle)' }}>
+                    style={{ color: 'var(--color-accent-light)', borderBottom: '1px solid var(--color-border-subtle)' }}>
                     {ult ? formatM(ult.ultimate, 1) : '—'}
                   </td>
                   <td className={cn(cellPad, 'text-right tabular-nums')}
@@ -233,7 +233,7 @@ export default function TriangleTable({ triangle, highlightCells = [], compact =
               </td>
               <td style={{ background: 'var(--color-surface-3)', borderTop: '2px solid var(--color-border)' }} />
               <td className={cn(cellPad, 'text-right font-semibold tabular-nums')}
-                style={{ background: 'var(--color-surface-3)', color: '#C44FE8', borderTop: '2px solid var(--color-border)' }}>
+                style={{ background: 'var(--color-surface-3)', color: 'var(--color-accent-light)', borderTop: '2px solid var(--color-border)' }}>
                 {formatM(totalUltimate, 1)}
               </td>
               <td className={cn(cellPad, 'text-right font-semibold tabular-nums')}

@@ -7,7 +7,7 @@ import type { LossTriangle } from '@/lib/types';
 import { CheckSquare, Play, Info, TrendingUp, TrendingDown, RotateCcw } from 'lucide-react';
 import { liveJson, useMode } from '@/lib/mode';
 import { LiveError } from '@/components/AiBadges';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 type LDFMethod = 'vol-wtd-3yr' | 'vol-wtd-5yr' | 'simple-3yr' | 'simple-5yr';
 
@@ -262,22 +262,21 @@ export default function ConsistencyPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <div
-                  onClick={() => setRules(r => ({ ...r, excludeCovid: !r.excludeCovid }))}
-                  className="w-10 h-5 rounded-full relative cursor-pointer transition-all"
+              <button type="button" role="switch" aria-checked={rules.excludeCovid}
+                onClick={() => setRules(r => ({ ...r, excludeCovid: !r.excludeCovid }))}
+                className="flex items-center gap-2.5 text-left rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-light)]">
+                <span aria-hidden className="w-10 h-5 flex-shrink-0 rounded-full relative transition-all"
                   style={{ background: rules.excludeCovid ? 'var(--color-accent)' : 'var(--color-surface-4)' }}>
-                  <div className="absolute top-0.5 w-4 h-4 rounded-full transition-all"
+                  <span className="absolute top-0.5 w-4 h-4 rounded-full transition-all"
                     style={{
                       background: 'white',
                       left: rules.excludeCovid ? 'calc(100% - 18px)' : '2px',
                     }} />
-                </div>
-                <label className="text-xs cursor-pointer" style={{ color: 'var(--color-text-secondary)' }}
-                  onClick={() => setRules(r => ({ ...r, excludeCovid: !r.excludeCovid }))}>
+                </span>
+                <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
                   Exclude 2020 AY from 12→24 avg
-                </label>
-              </div>
+                </span>
+              </button>
             </div>
 
             <div className="flex gap-2 mt-6">
@@ -370,12 +369,12 @@ export default function ConsistencyPage() {
                 <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--color-text-primary)' }}>
                   Prior vs. Current Ultimate by Triangle
                 </h3>
-                <ResponsiveContainer width="100%" height={200}>
-                  <BarChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 40 }}>
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.5} />
-                    <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--color-text-muted)' }}
-                      tickLine={false} axisLine={false} angle={-20} textAnchor="end" height={50} />
-                    <YAxis tick={{ fontSize: 10, fill: 'var(--color-text-muted)' }}
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--color-text-muted)' }} interval={0}
+                      tickLine={false} axisLine={false} angle={-40} textAnchor="end" height={120} />
+                    <YAxis tick={{ fontSize: 11, fill: 'var(--color-text-muted)' }}
                       tickLine={false} axisLine={false} tickFormatter={v => `$${v}M`} />
                     <Tooltip
                       contentStyle={{ background: 'var(--color-surface-3)', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: 11 }}
@@ -389,7 +388,41 @@ export default function ConsistencyPage() {
               </div>
 
               {/* Detail table */}
-              <div className="rounded-xl overflow-hidden"
+              {/* Phones: one stacked row per triangle so no measure hides off-screen */}
+              <ul className="md:hidden rounded-xl overflow-hidden" style={{ border: '1px solid var(--color-border)' }}>
+                {[...results.map(r => ({ ...r, total: false })),
+                  { name: 'Portfolio (overall triangles)', prior: totalPrior, current: totalCurrent, change: totalChange, changePct: (totalChange / totalPrior) * 100, total: true }]
+                  .map((row, i) => {
+                    const isInc = row.change >= 0;
+                    const changeColor = isInc ? 'var(--color-negative)' : 'var(--color-positive)';
+                    return (
+                      <li key={i} className="px-4 py-3 text-xs"
+                        style={{
+                          borderTop: i === 0 ? undefined : row.total ? '2px solid var(--color-border)' : '1px solid var(--color-border-subtle)',
+                          background: row.total ? 'rgba(123,14,160,0.12)' : i % 2 === 0 ? 'var(--color-surface-2)' : 'var(--color-surface-1)',
+                        }}>
+                        <div className="flex items-center justify-between gap-3 mb-1.5">
+                          <span className={row.total ? 'font-bold' : 'font-medium'} style={{ color: 'var(--color-text-primary)' }}>{row.name}</span>
+                          {isInc
+                            ? <TrendingUp className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--color-negative)' }} aria-label="Increase" />
+                            : <TrendingDown className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--color-positive)' }} aria-label="Decrease" />}
+                        </div>
+                        <dl className="grid grid-cols-3 gap-2 tabular-nums">
+                          <div><dt style={{ color: 'var(--color-text-muted)' }}>Prior</dt>
+                            <dd style={{ color: 'var(--color-text-secondary)' }}>${row.prior.toFixed(1)}M</dd></div>
+                          <div><dt style={{ color: 'var(--color-text-muted)' }}>Current</dt>
+                            <dd className="font-semibold" style={{ color: 'var(--color-accent-light)' }}>${row.current.toFixed(1)}M</dd></div>
+                          <div><dt style={{ color: 'var(--color-text-muted)' }}>Change</dt>
+                            <dd className="font-semibold" style={{ color: changeColor }}>
+                              {isInc ? '+' : '−'}${Math.abs(row.change).toFixed(1)}M ({isInc ? '+' : ''}{row.changePct.toFixed(1)}%)
+                            </dd></div>
+                        </dl>
+                      </li>
+                    );
+                  })}
+              </ul>
+
+              <div className="hidden md:block rounded-xl overflow-hidden"
                 style={{ border: '1px solid var(--color-border)' }}>
                 <table className="w-full text-xs border-collapse">
                   <thead>
