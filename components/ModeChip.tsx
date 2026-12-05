@@ -6,12 +6,14 @@ import { Database, FlaskConical, X } from 'lucide-react';
 import { useState } from 'react';
 import { HOSTED_EXAMPLE } from '@/lib/hosted';
 import { type Mode, setPreferredMode, useMode } from '@/lib/mode';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 const REPO = 'https://github.com/sfc-gh-ooral/sfguide-loss-triangle-analysis';
 
 export function ModeChip() {
   const { mode, configured } = useMode();
   const [help, setHelp] = useState(false);
+  useDialogKeys(help, () => setHelp(false));
   if (!mode) return null;
 
   const choose = (next: Mode) => {

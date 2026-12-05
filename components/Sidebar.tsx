@@ -16,18 +16,18 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // The drawer remembers the path it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const asideRef = useRef<HTMLElement>(null);
-
-  // Close the mobile drawer on navigation.
-  useEffect(() => { setOpen(false); }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
     asideRef.current?.querySelector<HTMLElement>('a')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(false); menuBtn.current?.focus(); }
+      if (e.key === 'Escape') { setOpenOn(null); menuBtn.current?.focus(); }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -38,7 +38,7 @@ export default function Sidebar() {
     {/* Mobile top bar */}
     <div className="lg:hidden sticky top-0 z-40 h-14 flex-shrink-0 px-4 flex items-center gap-3 border-b"
       style={{ background: 'var(--color-surface-1)', borderColor: 'var(--color-border)' }}>
-      <button ref={menuBtn} type="button" onClick={() => setOpen(o => !o)}
+      <button ref={menuBtn} type="button" onClick={() => setOpen(!open)}
         aria-expanded={open} aria-controls="app-sidebar" aria-label={open ? 'Close menu' : 'Open menu'}
         className="w-9 h-9 rounded-lg flex items-center justify-center"
         style={{ color: 'var(--color-text-primary)', border: '1px solid var(--color-border)' }}>

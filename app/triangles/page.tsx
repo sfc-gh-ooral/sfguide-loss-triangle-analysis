@@ -7,7 +7,6 @@ import type { LossTriangle } from '@/lib/types';
 import { Triangle, ChevronRight, Info } from 'lucide-react';
 import { liveJson, useMode } from '@/lib/mode';
 import { LiveError } from '@/components/AiBadges';
-import { cn } from '@/lib/utils';
 
 const COVERAGE_COLORS: Record<string, string> = {
   collision: 'var(--color-accent-light)',
