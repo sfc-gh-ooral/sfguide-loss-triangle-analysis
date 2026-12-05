@@ -3,7 +3,7 @@
 @theme {
   --color-accent: #7B0EA0;
   --color-accent-hover: #9013C8;
-  --color-accent-light: #C44FE8;
+  --color-accent-light: #CA5FEC;
   --color-accent-dim: #4A0870;
   --color-surface-0: #09090F;
   --color-surface-1: #0F0F1C;
@@ -14,9 +14,9 @@
   --color-border-subtle: #1E1E32;
   --color-text-primary: #F0F0FF;
   --color-text-secondary: #9090B8;
-  --color-text-muted: #5A5A80;
+  --color-text-muted: #8C8CB6;
   --color-positive: #10B981;
-  --color-negative: #EF4444;
+  --color-negative: #F25C5C;
   --color-warning: #F59E0B;
   --color-info: #3B82F6;
   --color-snowflake: #29B5E8;

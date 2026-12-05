@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Bot, User, Loader2, Sparkles, AlertTriangle, Table2, CheckSquare, Layers } from 'lucide-react';
+import { Send, User, Sparkles, AlertTriangle, Table2, CheckSquare, Layers } from 'lucide-react';
 import { AGENT_RESPONSES, SUGGESTED_PROMPTS, matchResponseKey, type ResponseKey } from '@/lib/responses';
 import { TRIANGLES_BY_ID } from '@/lib/data';
 import type { ChatMessage } from '@/lib/types';
@@ -306,7 +306,6 @@ export default function ChatPanel() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { mode } = useMode();
-  const live = mode === 'live';
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });

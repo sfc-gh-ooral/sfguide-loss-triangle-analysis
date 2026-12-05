@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
-import { TrendingUp, TrendingDown, Database, BarChart3, MessageSquare, Triangle, ArrowRight, AlertTriangle, CheckCircle } from 'lucide-react';
+import { TrendingUp, TrendingDown, BarChart3, MessageSquare, Triangle, ArrowRight, AlertTriangle, CheckCircle } from 'lucide-react';
 import { PORTFOLIO_KPIS, DEVELOPMENT_TREND_DATA, RESERVE_WATERFALL, ALL_TRIANGLES, developmentTrend } from '@/lib/data';
 import { liveJson, useMode } from '@/lib/mode';
 import { computeAnomalies, type Anomaly } from '@/lib/anomalies';
