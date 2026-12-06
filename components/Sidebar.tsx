@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { LayoutDashboard, MessageSquare, Triangle, Layers, CheckSquare, Zap, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -21,17 +22,8 @@ export default function Sidebar() {
   const open = openOn === pathname;
   const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
   const menuBtn = useRef<HTMLButtonElement>(null);
-  const asideRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    asideRef.current?.querySelector<HTMLElement>('a')?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpenOn(null); menuBtn.current?.focus(); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  useDialogKeys(open, () => setOpenOn(null));
 
   return (
     <>
@@ -50,7 +42,8 @@ export default function Sidebar() {
       <span className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>Loss Triangles</span>
     </div>
     {open && <div className="lg:hidden fixed inset-0 top-14 z-30 bg-black/60" onClick={() => setOpen(false)} />}
-    <aside id="app-sidebar" ref={asideRef}
+    <aside id="app-sidebar"
+      {...(open ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Navigation menu' } : {})}
       className={cn('fixed left-0 w-64 max-w-[85vw] flex-col z-40 top-14 bottom-0 lg:top-0 lg:flex', open ? 'flex' : 'hidden')}
       style={{ background: 'var(--color-surface-1)', borderRight: '1px solid var(--color-border)' }}>
 
